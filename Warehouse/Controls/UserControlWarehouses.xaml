@@ -1,0 +1,81 @@
+﻿<UserControl x:Class="Warehouse.Controls.UserControlWarehouses"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Warehouse.Controls"
+             xmlns:helpers="clr-namespace:Warehouse.Controls.Helpers"
+             xmlns:cmd="clr-namespace:Warehouse"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="999">
+    <UserControl.Resources>
+        <DataTemplate x:Key="listTemplate">
+            <StackPanel Margin="4">
+                <TextBlock Text="{Binding Path=WhName}" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </DataTemplate>
+        <helpers:PriceConverter x:Key="PriceConv"/>
+        <helpers:DiscountBackgroundConverter x:Key="BgConv" />
+    </UserControl.Resources>
+    <UserControl.CommandBindings>
+        <CommandBinding Command="cmd:WindowCommands.WhAdd" Executed="WhAdd_Executed"/>
+        <CommandBinding Command="cmd:WindowCommands.WhEdit" Executed="WhEdit_Executed"/>
+        <CommandBinding Command="cmd:WindowCommands.WhDelete" Executed="WhDelete_Executed"/>
+    </UserControl.CommandBindings>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <DockPanel Grid.Column="0" Margin="5">
+            <ListBox x:Name="lbxWhList" ItemTemplate="{StaticResource listTemplate}" 
+                     SelectionChanged="lbxWhList_SelectionChanged">
+                <ListBox.ContextMenu>
+                    <ContextMenu>
+                        <MenuItem Header="Новый склад" Command="cmd:WindowCommands.WhAdd" />
+                        <MenuItem Header="Изменить склад" Command="cmd:WindowCommands.WhEdit" />
+                        <MenuItem Header="Удалить склад" Command="cmd:WindowCommands.WhDelete" />
+                    </ContextMenu>
+                </ListBox.ContextMenu>
+            </ListBox>
+        </DockPanel>
+
+        <DockPanel Grid.Column="1" Margin="5">
+            <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,5">
+                <TextBox x:Name="tbSearch" Width="200" Margin="0,0,5,0" VerticalAlignment="Center" ToolTip="Поиск по наименованию"/>
+                <Button Content="Найти" Click="Search_Click" Width="60" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                <TextBlock Text="Поставщик:" VerticalAlignment="Center" Margin="5,0,5,0"/>
+                <ComboBox x:Name="cbSupplierFilter" Width="150" VerticalAlignment="Center"
+                          DisplayMemberPath="Name" SelectedValuePath="Id" 
+                          SelectionChanged="SupplierFilter_SelectionChanged"/>
+            </StackPanel>
+
+            <DataGrid x:Name="dgProducts" AutoGenerateColumns="False" IsReadOnly="True" 
+                      CanUserSortColumns="True" Sorting="dgProducts_Sorting">
+
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Background" Value="{Binding DiscountPercent, Converter={StaticResource BgConv}}"/>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Фото" Width="60">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding PhotoPath}" Width="50" Height="50" Stretch="Uniform"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="150"/>
+                    <DataGridTextColumn Header="Категория" Binding="{Binding Category.Name}" Width="100"/>
+                    <DataGridTextColumn Header="Производитель" Binding="{Binding Manufacturer.Name}" Width="100"/>
+                    <DataGridTextColumn Header="Поставщик" Binding="{Binding Supplier.Name}" Width="120"/>
+                    <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:N2}}" Width="80"/>
+                    <DataGridTextColumn Header="Остаток" Binding="{Binding StockQuantity}" Width="80"/>
+                    <DataGridTextColumn Header="Скидка %" Binding="{Binding DiscountPercent}" Width="70"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Grid>
+</UserControl>

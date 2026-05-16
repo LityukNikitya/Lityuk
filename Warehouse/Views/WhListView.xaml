@@ -1,0 +1,21 @@
+﻿<Window x:Class="Warehouse.Views.WhListView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Список складов" Height="400" Width="600" 
+        WindowStartupLocation="CenterOwner" ResizeMode="CanResize">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Row="0" Text="Склады организации:" FontWeight="Bold" Margin="0,0,0,5"/>
+        <DataGrid Grid.Row="1" x:Name="dgWhList" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№ склада" Binding="{Binding Id}" Width="80"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="200"/>
+                <DataGridTextColumn Header="Кол-во товаров" Binding="{Binding TotalItems}" Width="120"/>
+                <DataGridTextColumn Header="Общая стоимость" Binding="{Binding TotalValue, StringFormat={}{0:N2}}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
